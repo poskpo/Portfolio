@@ -1,0 +1,1103 @@
+/* 
+   Template Name: {{ #  }}
+    Template URL: {{ # }}
+    Description: {{ # }}
+    Author: DesignToCodes
+    Author URL: https://www.designtocodes.com
+    Text Domain: {{ CSume }}
+*/
+
+:root {
+
+  /* Global Color: retro Commodore forest-green palette
+     (the two bright greens are the classic C64 "green" and "light green") */
+  --primary_color: #9AD284;      /* light green: headings, links, buttons, accents */
+  --mid_green: #5CAB5E;          /* green: borders, bullets, connector lines */
+  --secondary_color: #14231B;    /* deepest forest: nav, hero, footer, button text */
+  --page_bg: #1B2A22;            /* page background */
+  --card_bg: #22332A;            /* cards and panels */
+  --card_bg_hover: #2F4238;      /* card hover and image frames */
+  --text_color: #B7CBB9;         /* body text */
+  --text_color_one: #D6E6D8;     /* brighter text on dark sections */
+  --default_color_one: #E8F3E9;  /* near-white text */
+  --border_color: rgba(154, 210, 132, 0.28);
+  --border_radius: 15px;          /* square corners everywhere; raise this to soften */
+
+  /* global font: Source Code Pro from Adobe Fonts, with local monospace fallbacks */
+  --primary_font: 'source-code-pro', ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', 'Courier New', monospace;
+
+}
+
+body {
+  overflow-x: hidden;
+  color: var(--text_color);
+  background-color: var(--page_bg); /* fallback while the texture loads */
+  /* your 16x16 brick tile, tinted forest green so it stays on-theme.
+     Raise the .90 to hide the texture more, lower it to show more. */
+  background-image: linear-gradient(rgba(27, 42, 34, 0.90), rgba(27, 42, 34, 0.90)), url("../images/brick tile set - Copy.png");
+  background-repeat: repeat;
+}
+
+/*Typography
+-----------------------*/
+p{
+  font-family: var(--primary_font);
+  font-weight: 400;
+  font-size: 17px;
+  color: var(--text_color);
+  margin-bottom: 16px;
+}
+h1,h2,h3,h4,h5,h6{
+  color: var(--primary_color);
+  font-family: var(--primary_font);
+  margin-bottom: 16px;
+  text-transform: capitalize;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+h1 {
+  font-size: 60px;
+}
+h2 {
+  font-size: 36px;
+}
+h3 {
+  font-size: 24px;
+}
+h4{
+  font-size: 20px;
+  font-weight: 600;
+}
+
+/*Preloader*/
+#preloader {
+  background-color: var(--secondary_color);
+  height: 100%;
+  position: fixed;
+  width: 100%;
+  z-index: 1100;
+}
+#preloader > img {
+  width: 92px;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, 50%);
+}
+
+/*Custom Style
+-----------------------*/
+html {
+  scroll-behavior: smooth;
+}
+body {
+  overflow-x: hidden;
+}
+.container{
+  max-width: 1110px;
+}
+::selection {
+  background: var(--primary_color);
+  color: var(--secondary_color);
+}
+/* [class *="col-"]{
+  padding: 10px;
+} */
+#scrollToTopBtn{
+  display: none;
+}
+a,
+button,
+select,
+input {
+  color: var(--text_color);
+  cursor: pointer;
+  transition: 0.4s all;
+}
+a:focus,
+button:focus,
+select:focus,
+input:focus,
+label:focus {
+  outline: 0;
+}
+a {
+  text-decoration: none;
+  color: var(--text_color);
+  font-family: var(--primary_font);
+  font-weight: 400;
+}
+a:hover {
+  text-decoration: none;
+  color: var(--primary_color);
+}
+section {
+  padding: 100px 0px;
+}
+li{
+  font-size: 17px;
+  font-weight: 400;
+  font-family: var(--primary_font);
+  color: var(--text_color);
+  list-style-type: none;
+}
+.d2c_header{
+  margin-bottom: 20px;
+}
+/* button */
+.d2c_btn {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  color: var(--secondary_color);
+  background-color: var(--primary_color);
+  border: 1px solid var(--primary_color);
+  border-radius: var(--border_radius);
+  text-align: center;
+  padding: 8px 15px;
+  font-family: var(--primary_font);
+  font-weight: 700;
+  font-size: 15px;
+  text-transform: capitalize;
+  transition: 0.4s all ease;
+}
+.d2c_btn:focus {
+  outline: 0;
+  box-shadow: none;
+}
+.d2c_btn:hover {
+  background: transparent;
+  color: var(--primary_color);
+  border-color: var(--primary_color);
+  transition: 0.4s all ease;
+}
+.d2c_btn:active {
+  box-shadow: none;
+}
+.d2c_btn_invert{
+  background: transparent;
+  color: var(--primary_color);
+  border-color: var(--primary_color);
+  transition: .4s all ease;
+}
+.d2c_btn_invert:focus{
+  color: var(--primary_color);
+}
+.d2c_btn_invert:hover{
+  background: var(--primary_color);
+  color: var(--secondary_color);
+  border-color: var(--primary_color);
+  transition: .4s all ease;
+}
+
+/* title */
+.d2c_title{
+  font-size: 36px;
+  color: var(--primary_color);
+  margin-bottom: 16px;
+  text-transform: uppercase;
+}
+.d2c_subtitle{
+  font-size: 24px;
+  text-transform: capitalize;
+  margin-bottom: 16px;
+}
+
+/* navbar */
+.navbar-brand{
+  width: 86px;
+}
+.d2c_navbar{
+  background: var(--secondary_color);
+  border-bottom: 1px solid var(--border_color);
+  padding: 10px 0px;
+}
+.d2c_navbar .navbar-nav .nav-link,.d2c_footer_nav .nav-link{
+  color: var(--default_color_one);
+  font-family: var(--primary_font);
+  font-weight: 600;
+  font-size: 17px;
+  transition: .4s all ease;
+  padding: 10px 15px;
+  text-transform: capitalize;
+}
+.d2c_navbar .navbar-nav .nav-link:hover{
+  color: var(--primary_color);
+  transition: .4s all ease;
+}
+.d2c_navbar .navbar-nav .nav-item .d2c_btn{
+  margin-left: 20px;
+  font-size: 14px;
+  padding: 7px 18px;
+  text-transform: capitalize;
+  color: var(--primary_color);
+}
+.d2c_navbar .navbar-nav .nav-item .d2c_btn:hover{
+  color: var(--secondary_color);
+  background: var(--primary_color);
+  border-color: var(--primary_color);
+}
+/* Nav Item Show from Side */
+body .d2c_mobile_view {
+  position: fixed;
+  height: 100vh;
+  inset: 0;
+  opacity: 1;
+}
+.navbar.d2c_mobile_view_body .navbar-nav {
+  width: 100%;
+}
+.navbar.d2c_mobile_view_body .nav-item {
+  margin-right: 0;
+}
+.d2c_mobile_view .show_width {
+  max-width: 15.625rem;
+  width: 100%;
+  height: 100vh;
+  position: absolute;
+  right: -380px;
+  top: 0;
+  transition: 0.5s;
+  padding: 20px 15px;
+  background-color: var(--secondary_color);
+  overflow: scroll;
+  z-index: 9999;
+}
+
+.d2c_mobile_view.show .show_width {
+  right: 0;
+  transition: 0.5s;
+}
+.d2c_mobile_view .navbar-toggler {
+  background: var(--primary_color);
+  color: var(--secondary_color);
+  padding: 4px 12px;
+  border-radius: var(--border_radius);
+}
+
+@media only screen and (min-width:991px) {
+  body .d2c_mobile_view {
+    opacity: 0;
+    transition: .5s;
+  }
+}
+.navbar-nav .nav-link.active, .navbar-nav .show>.nav-link{
+  color: var(--primary_color);
+}
+.navbar-nav .d2c_btn_invert.active:hover{
+  color: var(--secondary_color) !important;
+}
+.navbar-nav .d2c_btn.active{
+  border-color: var(--primary_color) !important;
+  color: var(--secondary_color) !important;
+  background: var(--primary_color) !important ;
+}
+.navbar-toggler{
+  background: var(--primary_color);
+}
+.navbar-toggler:focus{
+  box-shadow: none;
+}
+.navbar-toggler i{
+  font-size: 20px;
+
+}
+.d2c_navbar .d2c_btn.active{
+  background: var(--primary_color);
+  color: var(--secondary_color);
+}
+.navbar .d2c_btn{
+  font-weight: 600;
+}
+.d2c_navbar .d2c_btn:hover{
+  color: var(--secondary_color);
+}
+/* navbar end */
+
+/* ========================== hero section start ============================ */
+.d2c_hero{
+  background-color: var(--secondary_color);
+  background-image: url(../images/hero_bg.png);
+  background-repeat: no-repeat;
+  background-position: left center;
+  padding: 0px;
+}
+.d2c_hero_content{
+  padding:10px 10px 10px 0px;
+}
+.d2c_hero_content h4{
+  color: var(--default_color_one);
+  font-weight: 600;
+  margin-bottom: 10px;
+  letter-spacing: 3.8px;
+}
+.d2c_hero_content .d2c_title{
+  font-size: 44px;
+  color: var(--primary_color);
+  overflow-wrap: anywhere;
+}
+/* blinking block cursor, like a C64 prompt */
+.d2c_hero_content .d2c_title::after{
+  content: "";
+  display: inline-block;
+  width: 0.55em;
+  height: 0.9em;
+  margin-left: 0.15em;
+  background: var(--primary_color);
+  vertical-align: -0.05em;
+  animation: d2c_blink 1.1s steps(1) infinite;
+}
+@keyframes d2c_blink{
+  50%{ opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce){
+  .d2c_hero_content .d2c_title::after{ animation: none; }
+}
+.d2c_hero_content .d2c_subtitle{
+  color: var(--default_color_one);
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  margin-bottom: 25px;
+}
+.d2c_hero_content .d2c_hero_paragraph{
+  color: var(--text_color_one);
+}
+.d2c_hero_content .d2c_btn{
+  margin-top: 20px;
+}
+.d2c_hero_right{
+  background-image: url(../images/hero_image_bg.png);
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: contain;
+  padding-top: 140px;
+}
+
+/* ========================== hero section end ============================ */
+
+/* ========================== about section start ============================ */
+.d2c_about{
+  background-image: url(../images/image2.png);
+  background-repeat: no-repeat;
+  background-position: right top;
+}
+.d2c_about_left_column{
+  padding-right: 100px;
+}
+.d2c_about_left{
+  position: relative;
+  padding: 20px 20px 0px 0px;
+  background: var(--card_bg);
+  border-top-right-radius: var(--border_radius);
+  border-right: 1px solid var(--border_color);
+  border-top: 1px solid var(--border_color);
+}
+.d2c_about_left .d2c_image_wrapper{
+  position: relative;
+  background: var(--card_bg_hover);
+  padding: 20px 20px 0px 20px;
+  border-top-right-radius: var(--border_radius);
+}
+.d2c_about_left .d2c_about_profile_image{
+  border-top-right-radius: var(--border_radius);
+}
+.d2c_about_left .d2c_gradient{
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(20, 35, 27, 0) 10%, rgb(92 171 94 / 35%) 207.2%);
+  border-top-right-radius: var(--border_radius);
+}
+.d2c_about_left .d2c_experience{
+  background: var(--secondary_color);
+  padding: 20px 30px;
+  width: 48%;
+  position: absolute;
+  bottom: 0px;
+  right: -50px;
+}
+.d2c_experience h3{
+  color: var(--primary_color);
+  font-weight: 700;
+  font-weight: 900;
+  font-size: 52px;
+  margin-bottom: 5px;
+}
+.d2c_experience p{
+  font-size: 22px;
+  color: #D0D0D0 !important;
+  text-transform: uppercase;
+}
+.d2c_about_key_points{
+  padding-left: 30px;
+  padding-top: 25px;
+  padding-bottom: 5px;
+  position: relative;
+}
+.d2c_about_key_points h3::before{
+  content: '';
+  width: 15px;
+  height: 15px;
+  background: var(--primary_color);
+  border-radius: var(--border_radius);
+  position: absolute;
+  left: -30px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.d2c_about_key_points::before{
+  content: '';
+  width: 2px;
+  height: 100px;
+  background: var(--mid_green);
+  border-radius: var(--border_radius);
+  position: absolute;
+  left: 7px;
+  top: 35px;
+  height: 100%;
+}
+.d2c_about_key_points:last-child::before{
+  display: none;
+}
+.d2c_about_left::before{
+  content: url(../images/dotted_image_1.png);
+  position: absolute;
+  top: 0px;
+  left: -100px;
+}
+.d2c_about_left::after{
+  content: url(../images/dotted_image_2.png);
+  position: absolute;
+  bottom: 0px;
+  left: -100px;
+}
+
+/* ========================== about section end ============================ */
+
+/* ========================== services section start ============================ */
+.d2c_services{
+  background-image: url(../images/services_circuit_left.png),url(../images/services_circuit_right.png);
+  background-repeat: no-repeat,no-repeat;
+  background-position: top left,top right;
+  padding-top: 0px;
+}
+.d2c_services_card{
+  background: var(--card_bg);
+  border: 1px solid var(--border_color);
+  border-radius: var(--border_radius);
+  padding: 60px 15px 30px 15px;
+  cursor: pointer;
+  height: 100%;
+  position: relative;
+  text-align: center;
+}
+.d2c_icon_image{
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 5vw; 
+  height: auto;
+  background-color: var(--primary_color);
+  border-radius: var(--border_radius);
+  padding: 3%;
+}
+.d2c_services_card h4{
+  margin-bottom: 10px;
+}
+.d2c_services .d2c_header{
+  margin-bottom: 70px;
+}
+/* ========================== services section end ============================ */
+
+/* ========================== counter section start ============================ */
+.d2c_counter{
+  background: linear-gradient(0deg, rgb(20 35 27 / 95%), rgb(20 35 27 / 95%)),url(../images/counter_bg.png);
+  background-position: center;
+  background-size: cover;
+}
+.d2c_icon{
+  width: 60px;
+  height: 60px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--border_radius);
+  color: var(--primary_color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 15px auto;
+  font-size: 32px;
+}
+.d2c_counter_content h3{
+  color: var(--default_color_one);
+  margin-bottom: 5px;
+  font-weight: 700;
+  font-size: 52px;
+}
+.d2c_counter_content p{
+  text-transform: uppercase;
+  color: var(--primary_color);
+  font-size: 20px;
+  font-weight: 700;
+}
+/* ========================== counter section end ============================ */
+
+/* ========================== why choose me section start ============================ */
+.d2c_why_choose{
+  background-image: url(../images/choose_me_left_circuit.png);
+  background-repeat: no-repeat;
+  background-position: top left;
+}
+.d2c_choose_me_key_points{
+  margin-top: 20px;
+}
+.d2c_choose_me_key_points h4{
+  margin-bottom: 10px;
+}
+.d2c_choose_me_key_points .d2c_icon{
+  width: 48px;
+  height: 48px;
+  font-size: 22px;
+  color: var(--primary_color);
+  border: 2px solid var(--mid_green);
+}
+.d2c_choose_me_content h3{
+  margin-top: 20px;
+}
+.d2c_image_down_shape{
+  position: absolute;
+  bottom: 0px;
+  right: 0px;
+  left: 0px;
+  z-index: -1;
+}
+.d2c_choose_me_right .d2c_profile_image{
+  width: 80%;
+  margin: 0 auto;
+}
+.d2c_choose_me_right::before{
+  content: url(../images/dotted_image_1.png); 
+  position: absolute;
+  top: 0px;
+  right: -100px;
+}
+.d2c_choose_me_right::after{
+  content: url(../images/dotted_image_2.png); 
+  position: absolute;
+  bottom: 0px;
+  right: -100px;
+}
+.d2c_choose_me_right .d2c_up_gradient_shape{
+  position: absolute;
+  bottom: 0px;
+  left: 0px;
+  right: 0px;
+  width: 100%;
+}
+/* ========================== why choose me section end ============================ */
+
+/* ========================== features section start ============================ */
+.d2c_features{
+  background: var(--secondary_color);
+}
+.d2c_features .d2c_title{
+  color: var(--default_color_one);
+  font-weight: 300;
+  margin-top: 20px;
+  font-size: 52px;
+  text-transform: capitalize;
+}
+.d2c_features .d2c_title span{
+  color: var(--primary_color);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.d2c_features_content_column{
+  z-index: 999;
+}
+.d2c_features_content p{
+  color: var(--text_color_one);
+}
+.d2c_features_content .d2c_btn{
+  margin-top: 15px;
+}
+#particles-js{
+  position: relative;
+  overflow: hidden;
+  
+}
+.particles-js-canvas-el{
+  height: auto;
+  position: absolute;
+  inset: 0;
+  opacity: .1;
+}
+/* ========================== features section end ============================ */
+
+/* ========================== gallery section start ============================ */
+.d2c_portfolio{
+  background-image: url(../images/circuit.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+.d2c_gallery_image_wrapper{
+  overflow: hidden;
+}
+.d2c_gallery_image_wrapper img{
+  object-fit: cover;
+  border-radius: var(--border_radius);
+  border: 1px solid var(--border_color);
+  box-shadow: 0px 0px 28px rgba(154, 210, 132, 0.10);
+}
+.d2c_gallery_column{
+  padding: 10px;
+}
+.d2c_gallery_content{
+  display: block;
+  position: absolute;
+  background: linear-gradient(0deg, rgba(20, 35, 27, 0.95), rgba(20, 35, 27, 0.95));
+  border-radius: var(--border_radius);
+  transition: .4s all ease;
+  padding: 35px 25px;
+  top: 100%;
+  bottom: 0px;
+  right: 0px;
+  left:0px;
+  opacity: 0;
+}
+.d2c_gallery_content h4,.d2c_gallery_content h5{
+  color: var(--primary_color);
+}
+.d2c_gallery_content h4{
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+.d2c_gallery_content h5{
+  font-size: 18px;
+  margin-bottom: 8px;
+  margin-top: 25px;
+}
+.d2c_gallery_content li i{
+  width: 12px;
+  height: 12px;
+  background: var(--primary_color);
+  border-radius: var(--border_radius);
+  color: var(--secondary_color);
+  font-size: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 10px;
+}
+.d2c_gallery_content li,.d2c_gallery_content p{
+  color: var(--text_color_one);
+}
+.d2c_gallery_image_wrapper:hover .d2c_gallery_content {
+  opacity: 1;
+  top: 0px;
+  transition: .4s all ease;
+}
+/* ========================== gallery section start ============================ */
+
+/* ========================== company section start ============================ */
+.d2c_company_logo{
+  background: linear-gradient(0deg, rgba(20, 35, 27, 0.95), rgba(20, 35, 27, 0.95)),url(../images/world_map.png);
+  background-position: top;
+  background-repeat: no-repeat;
+}
+.d2c_company_logo .d2c_header h2{
+  color: var(--primary_color);
+}
+.d2c_company_logo .d2c_header p{
+  color: var(--text_color_one);
+}
+.d2c_logo_wrapper_column{
+  padding: 10px;
+}
+.d2c_logo_wrapper{
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: var(--border_radius);
+  padding: 50px 30px;
+}
+/* ========================== company section end ============================ */
+
+
+/* ========================== awards section start ============================ */
+.d2c_awards{
+  background-image: url(../images/circuit_2.png);
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+}
+.d2c_awards_card{
+  background: var(--card_bg);
+  border: 1px solid var(--border_color);
+  border-radius: var(--border_radius);
+  padding: 40px 30px;
+  transition: .4s all ease;
+  height: 100%;
+}
+.d2c_awards_column{
+  padding: 10px;
+}
+.d2c_awards_card h3{
+  margin-bottom: 10px;
+  transition: .4s all ease;
+}
+.d2c_awards_card:hover{
+  background: var(--card_bg_hover);
+  transition: .4s all ease;
+}
+.d2c_awards_card:hover h3{
+  color: var(--primary_color);
+  transition: .4s all ease;
+}
+.d2c_awards_card p{
+  transition: .4s all ease;
+}
+.d2c_awards_card:hover p{
+  color: var(--default_color_one);
+  transition: .4s all ease;
+}
+.d2c_awards_card li{
+  list-style-type: disc;
+  transition: .4s all ease;
+}
+.d2c_awards_card li::marker{
+  color: var(--primary_color);
+}
+.d2c_awards_card:hover li{
+  color: var(--default_color_one);
+}
+/* ========================== awards section end ============================ */
+
+
+/* ==========contact section start========== */
+.d2c_contact{
+  padding-top: 0px;
+}
+.d2c_form_column{
+  padding: 10px;
+}
+.form-control{
+  background: transparent;
+  border-radius: var(--border_radius);
+  padding: 10px 15px;
+  font-size: 15px;
+  font-family: var(--primary_font);
+  color: var(--text_color);
+  font-weight: 400;
+  border: 1px solid var(--mid_green);
+  border-radius: var(--border_radius);
+}
+.form-control::placeholder{
+  color: #7F9A85;
+}
+.form-control:focus{
+  background: transparent;
+  color: var(--default_color_one);
+  border: 1px solid var(--primary_color);
+  box-shadow: none;
+}
+.d2c_contact form{
+  margin-top: 15px;
+}
+.d2c_contact form .d2c_btn{
+  background: var(--primary_color);
+  color: var(--secondary_color);
+  border-color: var(--primary_color);
+  padding: 10px 15px;
+  margin-top: 10px;
+}
+.d2c_contact form .d2c_btn:hover{
+  background: transparent;
+  color: var(--primary_color);
+  border-color: var(--primary_color);
+}
+.d2c_contact_img_bg{
+  z-index: -1;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  top: 0;
+  height: 100%;
+}
+.d2c_contact .d2c_profile_image{
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: end;
+}
+.d2c_contact_wrapper{
+  border: 1px solid var(--border_color);
+  border-radius: var(--border_radius);
+}
+.d2c_contact_right{
+  padding-left: 70px;
+}
+.d2c_contact_left{
+  padding: 80px 30px 80px 50px;
+}
+/* ==========contact section end========== */
+
+/* ==========footer section start========== */
+.d2c_footer{
+  background: linear-gradient(0deg, rgba(20, 35, 27, 0.95), rgba(20, 35, 27, 0.95)),url(../images/footer_bg.jpg);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  padding: 80px 0px 0px 0px;
+}
+.d2c_footer_content p,.d2c_footer_content li a,.d2c_footer_content p a{
+  color: var(--default_color_one);
+}
+.d2c_footer_content h3{
+  color: var(--primary_color);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.d2c_footer hr{
+  border-color: var(--card_bg_hover);
+}
+.d2c_footer_content li{
+  list-style-type: unset;
+}
+.d2c_footer_content li::marker{
+  color: var(--default_color_one);
+}
+.d2c_footer .d2c_footer_logo{
+  margin-bottom: 20px;
+  width: 64px;
+}
+.d2c_footer_content ul{
+  padding-left: 17px;
+}
+.d2c_footer_content hr{
+  border: 1px solid var(--primary_color);
+  width: 60px;
+  margin: 0px auto 20px 0px;
+  opacity: 1;
+}
+.d2c_footer_content i{
+  width: 26px;
+  height: 26px;
+  border-radius: var(--border_radius);
+  background: rgba(255, 255, 255, 0.2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  margin-right: 5px;
+  transition: .4s all ease;
+}
+.d2c_footer_content i:hover{
+  background: var(--primary_color);
+  transition: .4s all ease;
+}
+.d2c_social_link a{
+  color: var(--default_color_one);
+}
+.d2c_footer_2 ul li{
+  margin-bottom: 10px;
+}
+.d2c_footer_2 ul li:last-child{
+  margin-bottom: 0px;
+}
+.d2c_footer_1{
+  padding-right: 80px;
+}
+.d2c_contact_img_up_gradient{
+  z-index: 999;
+  position: absolute;
+  bottom: 0px;
+  right: 0px;
+  left: 0px;
+  width: 100%;
+}
+.d2c_copyright{
+  padding: 15px 0px;
+}
+.d2c_copyright p{
+  color: var(--default_color_one);
+}
+.d2c_copyright p a{
+  color: var(--primary_color);
+  font-weight: 600;
+}
+/* ==========footer section end========== */
+
+/* ========================== bottom to top scroll start ============================ */
+#scrollToTopBtn a{
+  text-decoration: none;
+}
+#scrollToTopBtn a i{
+  background: var(--primary_color);
+  box-shadow: 0rem 0rem 1.25rem rgb(0 0 0 / 15%);
+  font-size: 1.25rem;
+  color: var(--secondary_color);
+  border-radius: var(--border_radius);
+  width: 2.188rem;
+  height: 2.188rem;
+  position: fixed;
+  z-index: 9999;
+  bottom: 3%;
+  right: 5%;
+  transition: 0.4s all ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--primary_color);
+}
+#scrollToTopBtn a i:hover{
+  background: transparent;
+  border-color: var(--primary_color);
+  color: var(--primary_color);
+  transition: 0.4s all ease;
+}
+
+/* ========================== bottom to top scroll end ============================ */
+
+/* 
+   Template Name: {{ #  }}
+    Template URL: {{ # }}
+    Description: {{ # }}
+    Author: DesignToCodes
+    Author URL: https://www.designtocodes.com
+    Text Domain: {{ CSume }}
+*/
+
+/* ========================== extras ============================ */
+/* visible keyboard focus (the template removed it) */
+a:focus-visible,
+button:focus-visible,
+.form-control:focus-visible{
+  outline: 2px solid var(--primary_color);
+  outline-offset: 2px;
+}
+/* keep the long email address inside the footer column */
+.d2c_footer_content a{
+  overflow-wrap: anywhere;
+}
+
+/* ========================== multi-page additions ============================ */
+.d2c_page_header{
+  background-color: var(--secondary_color);
+  border-bottom: 1px solid var(--border_color);
+  padding: 60px 0px 50px 0px;
+}
+.d2c_page_header .d2c_title{
+  margin-bottom: 10px;
+}
+.d2c_page_header p{
+  color: var(--text_color_one);
+}
+.d2c_page_header .d2c_breadcrumb,
+.d2c_page_header .d2c_breadcrumb a{
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--mid_green);
+  margin-bottom: 10px;
+}
+.d2c_page_header .d2c_breadcrumb a:hover{
+  color: var(--primary_color);
+}
+/* sections that sit directly under a page header need top padding again */
+.d2c_page_header + section{
+  padding-top: 70px;
+}
+/* home page "take a look around" cards */
+.d2c_explore .d2c_awards_card .d2c_icon{
+  margin-bottom: 20px;
+}
+.d2c_explore .d2c_awards_card .d2c_btn{
+  margin-top: 5px;
+}
+/* icon badge inside cards on the skills and projects pages */
+.d2c_awards_card .d2c_icon.ms-0{
+  margin-bottom: 20px;
+}
+.d2c_awards_card .d2c_btn{
+  margin-top: 10px;
+}
+.d2c_awards_card:hover .d2c_btn{
+  color: var(--secondary_color);
+}
+.d2c_awards_card .d2c_btn:hover{
+  color: var(--primary_color);
+}
+
+/* ========================== image framing and centering ============================ */
+/* shared frame: 2px green border with 15px rounded corners */
+.d2c_hero_profile_image,
+.d2c_about_left .d2c_about_profile_image,
+.d2c_choose_me_right .d2c_profile_image,
+.d2c_contact img.d2c_profile_image,
+.d2c_gallery_image_wrapper img{
+  border: 2px solid var(--primary_color);
+  border-radius: 15px;
+}
+
+/* HOME: hero image centered in its column, with breathing room above and below
+   so it no longer touches the next section */
+.d2c_hero{
+  padding: 60px 0px;
+}
+.d2c_hero_right{
+  width: 100%;
+  padding: 30px;
+  background-position: center center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.d2c_hero_profile_image{
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  margin: 0 auto;
+}
+
+/* ABOUT: portrait card gets even padding on every side (image no longer sits on the card's bottom edge) */
+.d2c_about_left{
+  padding: 20px 20px 20px 0px;
+  border-bottom: 1px solid var(--border_color);
+  border-bottom-right-radius: 15px;
+  border-top-right-radius: 15px;
+}
+.d2c_about_left .d2c_image_wrapper{
+  padding: 20px;
+  border-radius: 15px;
+}
+.d2c_about_left .d2c_about_profile_image{
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* keep the green tint on top of the image only, with matching rounded corners */
+.d2c_about_left .d2c_gradient{
+  inset: 20px;
+  border-radius: 15px;
+  pointer-events: none;
+}
+
+/* ABOUT: "why work with me" image, centered and framed. The template's cut-out
+   shapes only fit a transparent portrait, so they are hidden behind a framed image. */
+.d2c_choose_me_right .d2c_profile_image{
+  display: block;
+  width: 80%;
+  height: auto;
+  margin: 0 auto;
+}
+.d2c_choose_me_right .d2c_up_gradient_shape,
+.d2c_choose_me_right .d2c_image_down_shape{
+  display: none;
+}
+
+.logo{
+  width: 64px;
+  height:auto;
+}
